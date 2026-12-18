@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Task 2 · Space tourism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --green:#4E9A6B; --orange:#EE7D45; --yellow:#F6BE4A; --blue:#4A93D6; --pink:#EA7486;
+  --gT:#E5F2EA; --oT:#FDEBDF; --yT:#FEF3D8; --bT:#E2EEF9; --pT:#FBE5E9;
+  --ink:#1F2430; --mute:#5D6472; --line:#E6E3DC; --paper:#FFFFFF; --soft:#F7F5F0;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Be Vietnam Pro",sans-serif;font-size:21px;line-height:1.55;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",sans-serif;line-height:1.08;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea{font:inherit;color:inherit}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 28px;z-index:20}
+.brand{font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;white-space:nowrap}
+.brand small{display:block;font-family:"Be Vietnam Pro";font-weight:500;font-size:14px;color:var(--mute)}
+.parts{display:flex;gap:6px;flex:1;justify-content:center}
+.pbtn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:16px;font-weight:600;color:var(--mute)}
+.pbtn .n{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px}
+.pbtn:hover{background:var(--soft)}
+.pbtn.cur{background:var(--ink);color:#fff}.pbtn.cur .n{background:#fff;color:var(--ink)}
+.pbtn.done .n{background:var(--green);color:#fff}
+.who{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:600;white-space:nowrap}
+.stars{display:flex;align-items:center;gap:6px;background:var(--yT);padding:6px 12px;border-radius:999px}
+.prog{position:fixed;top:74px;left:0;height:5px;background:var(--yellow);transition:width .3s;z-index:21}
+
+/* stage */
+.stage{min-height:100vh;padding:104px 40px 108px;display:flex;align-items:center;justify-content:center}
+.screen{width:100%;max-width:1220px}
+.head{display:flex;align-items:flex-end;gap:20px;margin-bottom:22px}
+.big{font-family:"Bricolage Grotesque";font-weight:800;font-size:88px;line-height:.8;color:var(--c,var(--blue));opacity:.9}
+.head h2{font-size:40px;font-weight:800}
+.head p{color:var(--mute);font-size:19px;margin-top:6px}
+.tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px;margin-bottom:8px;letter-spacing:.02em}
+
+/* bottom nav */
+.navb{position:fixed;inset:auto 0 0 0;height:78px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:20}
+.nbtn{padding:12px 28px;border-radius:12px;font-weight:700;font-size:19px;background:var(--soft)}
+.nbtn.next{background:var(--ink);color:#fff}
+.nbtn:disabled{opacity:.35;cursor:default}
+.counter{color:var(--mute);font-size:16px;font-weight:600}
+
+/* generic pieces */
+.card{background:var(--soft);border-radius:var(--r);padding:26px 30px}
+.opt{display:block;width:100%;text-align:left;padding:16px 22px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:21px;margin-bottom:12px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:var(--gT);border-color:var(--green);font-weight:600}
+.opt.dim{opacity:.4;pointer-events:none}
+.shake{animation:sh .38s}
+@keyframes sh{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.bad{border-color:var(--orange)!important;background:var(--oT)!important}
+.okmark{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:700;font-size:17px}
+.instr{font-size:19px;color:var(--mute);margin-bottom:16px}
+.instr b{color:var(--ink)}
+
+/* word card */
+.word{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:center}
+.ill{background:var(--soft);border-radius:20px;padding:22px;aspect-ratio:4/3;display:grid;place-items:center}
+.ill svg{width:100%;height:100%}
+.w-en{font-family:"Bricolage Grotesque";font-weight:800;font-size:60px;line-height:1}
+.w-meta{font-size:20px;color:var(--mute);margin:10px 0 18px}
+.w-meta i{font-style:normal;background:var(--bT);color:#245A8E;padding:2px 10px;border-radius:8px;font-weight:600;margin-right:10px}
+.ex{font-size:21px;margin-bottom:10px;padding-left:18px;position:relative}
+.ex:before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.ex b{background:var(--yT);padding:0 4px;border-radius:4px}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.choose .opt{text-align:center;margin:0;font-size:22px;padding:18px}
+
+/* grid game */
+.gamewrap{position:relative;border-radius:20px;overflow:hidden;width:100%;height:calc(100vh - 330px);min-height:420px;margin:0 auto}
+.gamewrap .bg{position:absolute;inset:0}
+.gamewrap .bg svg{width:100%;height:100%;display:block}
+.tiles{gap:10px!important;padding:14px!important}
+.tiles{position:absolute;inset:0;display:grid;gap:8px;padding:8px}
+.tile{background:#fff;border-radius:12px;display:grid;place-items:center;text-align:center;padding:8px 12px;font-size:20px;font-weight:600;border:3px solid transparent;transition:opacity .45s,transform .45s}
+.tile.en{font-family:"Bricolage Grotesque";font-size:23px;font-weight:700;background:#FFFDF6}
+.tile.sel{border-color:var(--blue);background:var(--bT)}
+.tile.gone{opacity:0;transform:scale(.85);pointer-events:none}
+.winmsg{text-align:center;margin-top:16px;font-weight:700;color:var(--green);font-size:22px}
+
+/* grammar */
+.gram{display:grid;grid-template-columns:5fr 6fr;gap:36px;align-items:start}
+.rule{background:var(--bT);border-radius:18px;padding:28px 30px}
+.rule h3{font-size:30px;margin-bottom:12px}
+.formula{font-family:"Bricolage Grotesque";font-weight:700;font-size:25px;background:#fff;border-radius:12px;padding:14px 18px;margin:12px 0}
+.formula em{font-style:normal;color:var(--orange)}
+.rule .from{font-size:19px;margin-top:14px;padding-top:14px;border-top:1px dashed #9CC0E5}
+.rule .from b{color:#245A8E}
+.rule .note{font-size:18px;color:#36506B;margin-top:10px}
+.item{margin-bottom:20px}
+.gram .opt{padding:11px 18px;margin-bottom:8px;font-size:20px}
+.gcol{max-height:calc(100vh - 320px);overflow:auto;padding-right:6px}
+.item .q{font-size:22px;margin-bottom:12px;font-weight:500}
+.item .q .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);font-weight:700;font-size:16px;margin-right:8px;vertical-align:2px}
+.gapline{display:flex;gap:10px;align-items:center}
+.gapin{flex:1;font-size:21px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;outline:none;background:#fff}
+.gapin:focus{border-color:var(--blue)}
+.gapin.okin{border-color:var(--green);background:var(--gT);font-weight:600}
+.chk{padding:12px 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:18px}
+
+/* error hunt */
+.para{font-size:22px;line-height:2.05;background:#fff;border:2px solid var(--line);border-radius:18px;padding:26px 32px}
+.w{cursor:pointer;border-radius:6px;padding:2px 1px}
+.w:hover{background:var(--yT)}
+.w.found{background:var(--oT);color:#B44B17;text-decoration:line-through;text-decoration-thickness:2px}
+.w.fixed{background:var(--gT);color:#2C6B45;text-decoration:none;font-weight:700}
+.w.miss{background:var(--pT)}
+.fixbox{display:inline-flex;gap:6px;align-items:center;margin:0 6px;vertical-align:middle}
+.fixbox input{width:190px;font-size:19px;padding:4px 10px;border:2px solid var(--orange);border-radius:8px;outline:none}
+.fixbox button{font-size:16px;padding:5px 12px;background:var(--orange);color:#fff;border-radius:8px;font-weight:700}
+.ehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.counterpill{font-weight:700;background:var(--soft);padding:6px 16px;border-radius:999px;font-size:18px}
+.ptitle{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px}
+
+/* outline */
+.ol{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:start}
+.pool{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 340px);overflow:auto;padding-right:6px}
+.ic{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;font-size:18px;line-height:1.45;cursor:pointer;text-align:left}
+.ic:hover{border-color:var(--blue)}
+.ic.sel{border-color:var(--blue);background:var(--bT)}
+.ic i{font-style:normal;color:#245A8E;font-weight:600}
+.secs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sec{border-radius:16px;padding:16px 18px;min-height:150px;cursor:pointer;border:2px dashed transparent}
+.sec:hover{border-color:rgba(0,0,0,.15)}
+.sec h4{font-family:"Bricolage Grotesque";font-size:22px;margin-bottom:8px}
+.sec h4 span{font-family:"Be Vietnam Pro";font-weight:500;font-size:15px;color:var(--mute);display:block}
+.placed{background:#fff;border-radius:10px;padding:8px 12px;font-size:17px;line-height:1.45;margin-bottom:6px}
+.placed i{font-style:normal;color:#245A8E;font-weight:600}
+
+/* write */
+.wr{display:grid;grid-template-columns:1fr 360px;gap:26px;height:calc(100vh - 230px);min-height:520px}
+.wr-main{display:flex;flex-direction:column;min-height:0}
+.prompt{background:var(--yT);border-radius:14px;padding:14px 20px;font-size:19px;margin-bottom:12px}
+.prompt b{font-family:"Bricolage Grotesque"}
+textarea.essay{flex:1;resize:none;border:2px solid var(--line);border-radius:14px;padding:20px 24px;font-size:21px;line-height:1.7;outline:none;background:#fff}
+textarea.essay:focus{border-color:var(--blue)}
+textarea.essay:disabled{background:var(--soft)}
+.wbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18px;font-weight:600}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.clock{background:var(--ink);color:#fff;border-radius:16px;padding:18px 20px;text-align:center}
+.clock .t{font-family:"Bricolage Grotesque";font-weight:800;font-size:64px;line-height:1}
+.clock.warn{background:var(--orange)}
+.clock small{display:block;font-size:15px;opacity:.8;margin-top:4px}
+.tpl{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:17px;overflow:auto;flex:1}
+.tpl h4{font-family:"Bricolage Grotesque";font-size:20px;margin-bottom:8px}
+.tpl .s{padding:8px 0;border-top:1px solid var(--line)}
+.tpl .s b{display:block;font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.togg{font-size:16px;font-weight:700;color:#245A8E;text-decoration:underline;margin-top:6px}
+.startw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:100%;background:var(--soft);border-radius:14px;text-align:center;padding:30px}
+.bigbtn{padding:16px 40px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;font-size:22px}
+
+/* submit */
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.list li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:20px}
+.list .st{font-weight:700}
+.list .st.y{color:var(--green)}.list .st.n{color:var(--orange)}
+.cm{background:var(--gT);border-radius:16px;padding:20px 24px;margin-top:16px;font-size:20px;white-space:pre-wrap}
+.cm h4{font-family:"Bricolage Grotesque";font-size:22px;margin-bottom:6px}
+
+/* start + overlays */
+.ov{position:fixed;inset:0;background:#fff;z-index:50;display:flex;align-items:center;justify-content:center;padding:40px}
+.startbox{max-width:1100px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.startbox h1{font-size:68px;font-weight:800;margin:8px 0 18px}
+.startbox .task{background:var(--yT);border-radius:18px;padding:22px 26px;font-size:21px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
+.field input{width:100%;font-size:22px;padding:14px 18px;border:2px solid var(--line);border-radius:12px;outline:none}
+.field input:focus{border-color:var(--blue)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps span{font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft)}
+.warnov{background:rgba(31,36,48,.88);color:#fff;flex-direction:column;text-align:center;gap:24px}
+.warnov h2{font-size:42px;max-width:900px}
+.warnov button{background:var(--yellow);color:var(--ink);padding:16px 36px;border-radius:14px;font-weight:700;font-size:22px}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-weight:600;z-index:60;font-size:18px}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div class="ov" id="startOv">
+  <div class="startbox">
+    <div>
+      <span class="tag">BTVN · Writing Task 2</span>
+      <h1>Space tourism: good news or bad news?</h1>
+      <div class="task">Space travel has been possible for some time, and some people believe that space tourism could be developed in the future.<br><b>Do you think it is a positive or negative development?</b></div>
+      <div class="steps"><span>1 Words</span><span>2 Word match</span><span>3 Grammar</span><span>4 Error hunt</span><span>5 Outline</span><span>6 Write · 40 min</span><span>7 Submit</span></div>
+    </div>
+    <div>
+      <div class="field"><label for="inName">Your name</label><input id="inName" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="inClass">Class</label><input id="inClass" autocomplete="off" spellcheck="false"></div>
+      <button class="bigbtn" id="btnStart" style="width:100%;background:var(--ink)">Start</button>
+      <button class="nbtn hide" id="btnNew" style="width:100%;margin-top:12px">Start again from the beginning</button>
+      <p id="startMsg" style="color:var(--orange);font-weight:600;margin-top:12px;font-size:18px"></p>
+    </div>
+  </div>
+</div>
+
+<div class="ov warnov hide" id="warnOv">
+  <svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#F6BE4A"/><rect x="40" y="20" width="10" height="34" rx="5" fill="#1F2430"/><circle cx="45" cy="66" r="6" fill="#1F2430"/></svg>
+  <h2 id="warnText">Thầy Độ yêu cầu con làm bài full screen, không thoát/chuyển tab</h2>
+  <button id="btnBackFs">Back to full screen</button>
+</div>
+
+<header class="top">
+  <div class="brand">Space tourism<small>Writing Task 2 · Opinion</small></div>
+  <nav class="parts" id="parts"></nav>
+  <div class="who"><span class="stars"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#E9A21C"/></svg><span id="starN">0</span></span><span id="whoName"></span></div>
+</header>
+<div class="prog" id="prog"></div>
+<main class="stage"><div class="screen" id="screen"></div></main>
+<footer class="navb">
+  <button class="nbtn" id="btnBack">Back</button>
+  <span class="counter" id="counter"></span>
+  <button class="nbtn next" id="btnNext">Next</button>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIG — dán URL web app Apps Script của thầy vào đây
+   ========================================================= */
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4-VJMH7OL4SBS3YAL7T9bFxU6D7NXu9GdzMgCuIMceQZyY13x6cSXoApfnLwuhIedFg/exec";
+const ESSAY_MINUTES = 40;
+const MIN_WORDS = 250;
+const STORE_KEY = "wt2-space-tourism-v1";
+
+/* ---------------- ILLUSTRATIONS (flat SVG) ---------------- */
+const S = (inner) => `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const ILL = {
+barren: S(`<rect width="240" height="180" rx="18" fill="#FDEBDF"/><circle cx="190" cy="42" r="20" fill="#F6BE4A"/><path d="M0 118 Q60 92 120 112 T240 104 V180 H0Z" fill="#EE7D45"/><ellipse cx="70" cy="146" rx="26" ry="8" fill="#C9602E"/><ellipse cx="168" cy="152" rx="16" ry="5" fill="#C9602E"/><path d="M138 112 l14 -30 l16 30z" fill="#C9602E"/><path d="M30 112 l8 -16 l9 16z" fill="#C9602E"/><circle cx="40" cy="40" r="3" fill="#EE7D45"/><circle cx="110" cy="30" r="2" fill="#EE7D45"/>`),
+instil: S(`<rect width="240" height="180" rx="18" fill="#FBE5E9"/><path d="M120 160 C55 118 66 64 103 74 C114 77 120 87 120 92 C120 87 126 77 137 74 C174 64 185 118 120 160Z" fill="#EA7486"/><path d="M120 96 V60" stroke="#4E9A6B" stroke-width="7" stroke-linecap="round"/><path d="M120 72 C100 70 94 56 96 48 C110 48 120 58 120 72Z" fill="#4E9A6B"/><path d="M120 64 C138 62 146 48 144 40 C130 40 120 50 120 64Z" fill="#6DBB8A"/><circle cx="170" cy="30" r="8" fill="#F6BE4A"/><circle cx="160" cy="50" r="5" fill="#F6BE4A"/>`),
+inhabit: S(`<rect width="240" height="180" rx="18" fill="#E2EEF9"/><circle cx="120" cy="112" r="58" fill="#4A93D6"/><path d="M78 92 c14 -12 30 -6 34 6 c4 12 -10 18 -20 16 c-10 -2 -20 -12 -14 -22z" fill="#4E9A6B"/><path d="M128 130 c10 -10 30 -8 36 2 c4 8 -8 18 -22 16 c-10 -1 -18 -10 -14 -18z" fill="#4E9A6B"/><rect x="102" y="36" width="36" height="22" rx="3" fill="#fff"/><path d="M96 40 L120 20 L144 40Z" fill="#EE7D45"/><rect x="114" y="44" width="12" height="14" rx="2" fill="#F6BE4A"/>`),
+consciousness: S(`<rect width="240" height="180" rx="18" fill="#E5F2EA"/><path d="M92 160 V128 C70 120 62 98 66 78 C72 46 102 30 130 34 C162 38 182 64 176 94 L188 112 L174 116 V134 C174 140 168 144 160 144 H140 V160Z" fill="#4A93D6"/><path d="M118 112 C96 108 90 84 100 66 C124 66 140 86 118 112Z" fill="#4E9A6B"/><path d="M118 112 C126 92 134 80 146 70 C150 92 140 108 118 112Z" fill="#6DBB8A"/><path d="M118 112 L106 78" stroke="#E5F2EA" stroke-width="3" stroke-linecap="round"/>`),
+firsthand: S(`<rect width="240" height="180" rx="18" fill="#FEF3D8"/><circle cx="120" cy="92" r="66" fill="#fff"/><circle cx="120" cy="92" r="50" fill="#2E5E8E"/><circle cx="132" cy="84" r="20" fill="#EE7D45"/><ellipse cx="132" cy="84" rx="34" ry="8" fill="none" stroke="#F6BE4A" stroke-width="5"/><circle cx="96" cy="112" r="4" fill="#fff"/><circle cx="104" cy="66" r="3" fill="#fff"/><path d="M84 62 C92 52 104 48 112 48" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><rect x="92" y="152" width="56" height="18" rx="9" fill="#E6E3DC"/>`),
+cosmos: S(`<rect width="240" height="180" rx="18" fill="#2B4C7E"/><ellipse cx="120" cy="92" rx="70" ry="26" fill="#4A93D6" opacity=".55" transform="rotate(-18 120 92)"/><ellipse cx="120" cy="92" rx="44" ry="15" fill="#EA7486" opacity=".7" transform="rotate(-18 120 92)"/><circle cx="120" cy="92" r="13" fill="#FEF3D8"/><circle cx="36" cy="34" r="3" fill="#fff"/><circle cx="200" cy="30" r="4" fill="#F6BE4A"/><circle cx="210" cy="140" r="3" fill="#fff"/><circle cx="40" cy="150" r="4" fill="#F6BE4A"/><circle cx="170" cy="60" r="2" fill="#fff"/><circle cx="70" cy="120" r="2" fill="#fff"/>`),
+captivating: S(`<rect width="240" height="180" rx="18" fill="#E2EEF9"/><path d="M30 130 L120 142 L210 130 V150 L120 162 L30 150Z" fill="#4A93D6"/><path d="M36 126 C70 116 100 120 120 134 V150 C100 136 70 132 36 140Z" fill="#fff"/><path d="M204 126 C170 116 140 120 120 134 V150 C140 136 170 132 204 140Z" fill="#F7F5F0"/><circle cx="120" cy="74" r="24" fill="#EE7D45"/><ellipse cx="120" cy="74" rx="40" ry="9" fill="none" stroke="#F6BE4A" stroke-width="5"/><path d="M70 50 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#F6BE4A"/><path d="M174 38 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#EA7486"/><path d="M120 118 V104 M96 118 L88 106 M144 118 L152 106" stroke="#F6BE4A" stroke-width="5" stroke-linecap="round"/>`),
+foster: S(`<rect width="240" height="180" rx="18" fill="#E5F2EA"/><rect x="128" y="128" width="64" height="36" rx="6" fill="#EE7D45"/><path d="M160 128 V84" stroke="#4E9A6B" stroke-width="7" stroke-linecap="round"/><path d="M160 104 C138 102 132 86 134 76 C150 76 160 88 160 104Z" fill="#4E9A6B"/><path d="M160 94 C182 92 188 74 186 64 C170 64 160 78 160 94Z" fill="#6DBB8A"/><path d="M40 70 h50 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-50 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#4A93D6"/><path d="M100 82 L132 64" stroke="#4A93D6" stroke-width="9" stroke-linecap="round"/><circle cx="140" cy="76" r="4" fill="#4A93D6"/><circle cx="146" cy="90" r="4" fill="#4A93D6"/><circle cx="134" cy="94" r="3" fill="#4A93D6"/>`),
+exorbitant: S(`<rect width="240" height="180" rx="18" fill="#FEF3D8"/><path d="M70 30 H190 a10 10 0 0 1 10 10 V140 a10 10 0 0 1 -10 10 H70 L34 90Z" fill="#F6BE4A"/><circle cx="64" cy="90" r="10" fill="#FEF3D8"/><text x="138" y="108" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="46" fill="#1F2430" text-anchor="middle">$$$$</text><circle cx="214" cy="40" r="10" fill="#EA7486"/><rect x="211" y="24" width="6" height="0" fill="#fff"/>`),
+expenditure: S(`<rect width="240" height="180" rx="18" fill="#E5F2EA"/><rect x="40" y="78" width="120" height="78" rx="14" fill="#4E9A6B"/><rect x="40" y="70" width="110" height="24" rx="10" fill="#3D7E56"/><rect x="128" y="104" width="40" height="26" rx="8" fill="#3D7E56"/><circle cx="146" cy="117" r="5" fill="#F6BE4A"/><circle cx="178" cy="62" r="16" fill="#F6BE4A"/><circle cx="208" cy="36" r="12" fill="#F6BE4A"/><circle cx="196" cy="96" r="10" fill="#F6BE4A"/><path d="M150 70 L200 30" stroke="#EE7D45" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>`),
+allocate: S(`<rect width="240" height="180" rx="18" fill="#E2EEF9"/><circle cx="120" cy="34" r="20" fill="#F6BE4A"/><text x="120" y="42" font-family="Bricolage Grotesque" font-weight="800" font-size="22" fill="#1F2430" text-anchor="middle">$</text><path d="M120 58 L52 104 M120 58 V104 M120 58 L188 104" stroke="#1F2430" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9"/><rect x="28" y="108" width="48" height="56" rx="10" fill="#EA7486"/><rect x="96" y="108" width="48" height="56" rx="10" fill="#4E9A6B"/><rect x="164" y="108" width="48" height="56" rx="10" fill="#EE7D45"/><path d="M52 124 v24 M40 136 h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M106 144 L120 126 L134 144Z" fill="#fff"/><rect x="176" y="126" width="24" height="20" rx="3" fill="#fff"/>`),
+pressing: S(`<rect width="240" height="180" rx="18" fill="#FBE5E9"/><circle cx="120" cy="98" r="56" fill="#EA7486"/><circle cx="120" cy="98" r="42" fill="#fff"/><path d="M120 98 V70 M120 98 L140 110" stroke="#1F2430" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="44" r="16" fill="#EA7486"/><circle cx="164" cy="44" r="16" fill="#EA7486"/><path d="M28 70 L44 78 M24 100 H42 M28 130 L44 122 M212 70 L196 78 M216 100 H198 M212 130 L196 122" stroke="#EE7D45" stroke-width="5" stroke-linecap="round"/>`),
+catastrophic: S(`<rect width="240" height="180" rx="18" fill="#E6E3DC"/><path d="M60 64 a26 26 0 0 1 48 -16 a30 30 0 0 1 56 10 a22 22 0 0 1 -6 44 H64 a22 22 0 0 1 -4 -38z" fill="#5D6472"/><path d="M128 100 L110 132 H128 L114 162 L150 120 H132 L146 100Z" fill="#F6BE4A"/><path d="M20 150 H96 M160 150 H220" stroke="#5D6472" stroke-width="6" stroke-linecap="round"/><path d="M60 150 l8 -10 l6 10" stroke="#EE7D45" stroke-width="5" fill="none" stroke-linejoin="round"/>`),
+outweigh: S(`<rect width="240" height="180" rx="18" fill="#FEF3D8"/><rect x="116" y="40" width="8" height="112" rx="4" fill="#1F2430"/><rect x="84" y="150" width="72" height="12" rx="6" fill="#1F2430"/><path d="M48 54 L192 96" stroke="#1F2430" stroke-width="7" stroke-linecap="round"/><path d="M28 58 H72 L62 80 H38Z" fill="#4A93D6"/><path d="M168 100 H216 L204 126 H180Z" fill="#EE7D45"/><rect x="178" y="70" width="28" height="30" rx="5" fill="#1F2430"/><circle cx="50" cy="50" r="7" fill="#F6BE4A"/>`),
+dilemma: S(`<rect width="240" height="180" rx="18" fill="#E5F2EA"/><rect x="116" y="56" width="8" height="110" rx="4" fill="#5D6472"/><path d="M124 62 H196 L212 78 L196 94 H124Z" fill="#4E9A6B"/><path d="M116 98 H44 L28 114 L44 130 H116Z" fill="#EA7486"/><circle cx="120" cy="34" r="24" fill="#F6BE4A"/><text x="120" y="44" font-family="Bricolage Grotesque" font-weight="800" font-size="30" fill="#1F2430" text-anchor="middle">?</text>`)
+};
+const BG = [
+S(`<rect width="240" height="180" fill="#2B4C7E"/><circle cx="60" cy="140" r="70" fill="#4A93D6"/><path d="M20 120 c14 -12 30 -6 34 6 c4 12 -10 18 -20 16z M70 150 c10 -10 30 -8 36 2 c4 8 -8 18 -22 16z" fill="#4E9A6B"/><circle cx="185" cy="45" r="22" fill="#EE7D45"/><ellipse cx="185" cy="45" rx="36" ry="8" fill="none" stroke="#F6BE4A" stroke-width="4"/><g fill="#fff"><circle cx="20" cy="20" r="1.6"/><circle cx="110" cy="30" r="1.2"/><circle cx="140" cy="90" r="1.4"/><circle cx="220" cy="120" r="1.6"/><circle cx="90" cy="70" r="1"/><circle cx="200" cy="160" r="1.2"/></g><g transform="translate(130 110) rotate(35)"><rect x="-8" y="-26" width="16" height="44" rx="8" fill="#fff"/><path d="M-8 6 L-16 20 H-8Z M8 6 L16 20 H8Z" fill="#EA7486"/><circle cx="0" cy="-10" r="4" fill="#4A93D6"/><path d="M-5 18 L0 32 L5 18Z" fill="#F6BE4A"/></g>`),
+S(`<rect width="240" height="180" fill="#1F3557"/><path d="M0 150 Q60 128 120 146 T240 138 V180 H0Z" fill="#9AA3B2"/><ellipse cx="60" cy="160" rx="16" ry="4" fill="#7C8594"/><ellipse cx="170" cy="164" rx="12" ry="3" fill="#7C8594"/><circle cx="170" cy="50" r="26" fill="#4A93D6"/><path d="M152 44 c8 -8 18 -4 20 4 c2 8 -6 10 -12 9z" fill="#4E9A6B"/><g transform="translate(80 118)"><circle cx="0" cy="-22" r="10" fill="#fff"/><rect x="-4" y="-26" width="9" height="6" rx="3" fill="#F6BE4A"/><rect x="-9" y="-12" width="18" height="22" rx="6" fill="#fff"/><rect x="-14" y="-10" width="6" height="16" rx="3" fill="#fff"/><rect x="8" y="-14" width="6" height="16" rx="3" fill="#fff" transform="rotate(-30 11 -6)"/><rect x="-8" y="8" width="6" height="14" rx="3" fill="#fff"/><rect x="2" y="8" width="6" height="14" rx="3" fill="#fff"/></g><path d="M100 96 V60" stroke="#fff" stroke-width="2"/><path d="M100 60 h22 v12 h-22z" fill="#EA7486"/><g fill="#fff"><circle cx="30" cy="30" r="1.4"/><circle cx="90" cy="20" r="1.2"/><circle cx="220" cy="100" r="1.4"/><circle cx="40" cy="90" r="1"/><circle cx="130" cy="40" r="1.2"/></g>`)
+];
+
+/* ---------------- CONTENT ---------------- */
+const VOCAB = [
+ {w:"barren",pos:"adj",ipa:"/ˈbær.ən/",ill:"barren",vi:"cằn cỗi, không có sự sống",dis:"hoang sơ, chưa ai khám phá",ex:["Witnessing the <b>barren</b> landscapes of other planets could instil a deep appreciation for Earth.","Nothing grows on this <b>barren</b> land because it has not rained for years."]},
+ {w:"instil (in sb)",pos:"verb",ipa:"/ɪnˈstɪl/",ill:"instil",vi:"gieo vào, thấm nhuần dần",dis:"thể hiện rõ ra bên ngoài",ex:["Space travel could <b>instil</b> a deep appreciation for the conditions that support life.","Good teachers <b>instil</b> a love of reading in their students."]},
+ {w:"inhabit",pos:"verb",ipa:"/ɪnˈhæb.ɪt/",ill:"inhabit",vi:"sinh sống, cư trú ở",dis:"khám phá, thám hiểm",ex:["People might realise how fortunate we are to <b>inhabit</b> such a rare planet.","Thousands of species <b>inhabit</b> the rainforest."]},
+ {w:"environmental consciousness",pos:"noun",ipa:"/ɪnˌvaɪ.rənˈmen.təl ˈkɒn.ʃəs.nəs/",ill:"consciousness",vi:"ý thức về môi trường",dis:"sự bảo tồn môi trường",ex:["This could lead to increased <b>environmental consciousness</b> and more responsible behaviours.","Social media campaigns have raised the <b>environmental consciousness</b> of young people."]},
+ {w:"firsthand",pos:"adj",ipa:"/ˌfɜːstˈhænd/",ill:"firsthand",vi:"trực tiếp, tận mắt",dis:"đầu tiên, sớm nhất",ex:["This <b>firsthand</b> experience of the cosmos could vastly enhance human creativity.","She gained <b>firsthand</b> knowledge of poverty while volunteering abroad."]},
+ {w:"the cosmos",pos:"noun",ipa:"/ˈkɒz.mɒs/",ill:"cosmos",vi:"vũ trụ",dis:"thiên hà",ex:["Tourists could observe the beauty of <b>the cosmos</b> with their own eyes.","Scientists still know very little about how <b>the cosmos</b> began."]},
+ {w:"captivating",pos:"adj",ipa:"/ˈkæp.tɪ.veɪ.tɪŋ/",ill:"captivating",vi:"cuốn hút, hấp dẫn",dis:"gây sửng sốt, gây sốc",ex:["Creators could develop ultra-realistic worlds and <b>captivating</b> narratives.","The documentary was so <b>captivating</b> that nobody left the room."]},
+ {w:"foster",pos:"verb",ipa:"/ˈfɒs.tər/",ill:"foster",vi:"thúc đẩy, nuôi dưỡng",dis:"tạo ra, phát minh ra",ex:["Such innovations could <b>foster</b> a new wave of creativity in film and art.","Schools should <b>foster</b> cooperation rather than competition."]},
+ {w:"exorbitant",pos:"adj",ipa:"/ɪɡˈzɔː.bɪ.tənt/",ill:"exorbitant",vi:"đắt cắt cổ, quá mức",dis:"bất ngờ, phát sinh",ex:["Not only does each trip involve <b>exorbitant</b> costs, but it also raises ethical concerns.","Many families cannot afford the <b>exorbitant</b> rents in city centres."]},
+ {w:"expenditure",pos:"noun",ipa:"/ɪkˈspen.dɪ.tʃər/",ill:"expenditure",vi:"khoản chi tiêu",dis:"khoản đầu tư sinh lời",ex:["This immense <b>expenditure</b> seems hard to justify.","The government plans to cut public <b>expenditure</b> on roads."]},
+ {w:"allocate (to)",pos:"verb",ipa:"/ˈæl.ə.keɪt/",ill:"allocate",vi:"phân bổ, dành cho",dis:"tiết kiệm, để dành",ex:["These funds could be better <b>allocated</b> to pressing issues such as poverty.","The school <b>allocated</b> more money to science equipment this year."]},
+ {w:"pressing",pos:"adj",ipa:"/ˈpres.ɪŋ/",ill:"pressing",vi:"cấp bách, cần giải quyết ngay",dis:"gây áp lực, gây căng thẳng",ex:["The money could go to <b>pressing</b> issues that affect larger segments of the population.","Climate change is one of the most <b>pressing</b> problems of our time."]},
+ {w:"catastrophic",pos:"adj",ipa:"/ˌkæt.əˈstrɒf.ɪk/",ill:"catastrophic",vi:"thảm khốc, tai hại",dis:"khó lường trước",ex:["The general lack of awareness among tourists could lead to <b>catastrophic</b> outcomes.","The flood had a <b>catastrophic</b> effect on local farms."]},
+ {w:"outweigh",pos:"verb",ipa:"/ˌaʊtˈweɪ/",ill:"outweigh",vi:"lớn hơn, quan trọng hơn",dis:"cân bằng, ngang bằng",ex:["I believe these benefits are <b>outweighed</b> by the ethical dilemmas involved.","For most students, the advantages of online learning <b>outweigh</b> the disadvantages."]},
+ {w:"ethical dilemma",pos:"noun",ipa:"/ˈeθ.ɪ.kəl daɪˈlem.ə/",ill:"dilemma",vi:"tình thế khó xử về đạo đức",dis:"cuộc tranh cãi về pháp lý",ex:["Space tourism presents <b>ethical dilemmas</b> arising from its exorbitant costs.","Doctors often face an <b>ethical dilemma</b> when patients refuse treatment."]}
+];
+const GRIDS = [[0,1,2,3,4,5,6,7],[8,9,10,11,12,13,14]];
+
+const GRAM = [
+ {t:"Given + noun phrase",f:"<em>Given</em> + noun phrase, + main clause",note:"Given = considering / because of. It is followed by a noun phrase, not a full clause.",from:"<b>Given</b> the possibility of space travel becoming accessible to the general public, some people hold the belief that…",items:[
+  {k:"mcq",q:"____ the enormous risks, space tourism should be strictly regulated.",o:["Given","Although","Unless"],a:0},
+  {k:"gap",q:"(give) ____ the high price of a single ticket, only the super-rich can travel to space.",a:["given"]}]},
+ {t:"Admittedly, … However, I believe that …",f:"<em>Admittedly,</em> + the other side.<br><em>However, I believe that</em> + your side.",note:"Body 1 accepts the benefits; Body 2 shows why your opinion is stronger. This makes your position clear and balanced.",from:"<b>Admittedly,</b> interplanetary tourism could bring about certain benefits… <b>However, I believe that</b> the drawbacks of space tourism are far more significant.",items:[
+  {k:"mcq",q:"Admittedly, space tourism could inspire artists. ____, I believe that its costs are far too high.",o:["However","Therefore","Moreover"],a:0},
+  {k:"mcq",q:"Which sentence is the best opening for the “Admittedly” paragraph?",o:["Admittedly, space tourism could bring about certain benefits.","Admittedly, space tourism is a terrible idea for everyone.","Admittedly, I strongly believe space tourism must be banned."],a:0}]},
+ {t:"Inversion: Not only … but also",f:"<em>Not only</em> + auxiliary + S + V, <em>but</em> S <em>also</em> + V",note:"After “Not only” at the start of a sentence, put the auxiliary (do/does/did, is/are, can, has…) BEFORE the subject, like a question.",from:"<b>Not only does each trip involve</b> exorbitant costs, <b>but it also raises</b> serious ethical concerns.",items:[
+  {k:"gap",q:"Not only (do) ____ space trips cost a fortune, but they also pollute the atmosphere.",a:["do"]},
+  {k:"mcq",q:"Choose the correct sentence.",o:["Not only is space tourism expensive, but it is also dangerous.","Not only space tourism is expensive, but it is also dangerous.","Not only is space tourism expensive, but also it dangerous."],a:0}]},
+ {t:"Inversion: more practice",f:"Not only <em>does</em> it… / Not only <em>is</em> it… / Not only <em>can</em> it…",note:"Choose the auxiliary that matches the verb: present simple → do/does; be → is/are; modal → keep the modal.",fl:"Example",from:"Space tourism wastes resources. It also creates waste.<br>→ <b>Not only does space tourism waste</b> resources, <b>but it also creates</b> waste.",items:[
+  {k:"gap",q:"Not only (tourists / face) ____ health risks, but they also put others in danger.",a:["do tourists face"]},
+  {k:"gap",q:"Not only (the trip / be) ____ costly, but it also requires months of training.",a:["is the trip"]},
+  {k:"mcq",q:"Not only ____ new ideas to artists, but it can also teach us to value Earth.",o:["can space travel bring","space travel can bring","does space travel can bring"],a:0}]},
+ {t:", which + verb (about the whole idea)",f:"Clause, <em>which</em> + verb …",note:"“, which” can refer back to the whole previous idea. Never use “that” after a comma.",from:"…how fortunate we are to inhabit such a rare planet, <b>which could lead to</b> increased environmental consciousness.",items:[
+  {k:"mcq",q:"A ticket costs millions of dollars, ____ means only a tiny elite can go.",o:["which","that","what"],a:0},
+  {k:"gap",q:"Tourists may ignore safety rules, which (could / lead) ____ to serious accidents.",a:["could lead"]}]},
+ {t:"Rather than + V-ing",f:"<em>Rather than</em> + V-ing, + main clause",note:"Rather than = instead of. The verb after it takes -ing when it starts the sentence.",from:"<b>Rather than relying</b> solely on imagination, creators who observe the diverse scenery of other planets could develop ultra-realistic worlds.",items:[
+  {k:"gap",q:"Rather than (spend) ____ billions on space trips, governments could invest in healthcare.",a:["spending"]},
+  {k:"gap",q:"Rather than (rely) ____ solely on books, students could explore planets through virtual reality.",a:["relying"]}]},
+ {t:"…, thus + V-ing (result)",f:"Main clause, <em>thus / thereby</em> + V-ing",note:"Use it to add a result at the end of a sentence without starting a new clause.",from:"…creators could develop ultra-realistic worlds and captivating narratives, <b>thus fostering</b> a new wave of creativity.",items:[
+  {k:"gap",q:"Space trips burn huge amounts of fuel, thus (release) ____ more carbon into the atmosphere.",a:["releasing"]},
+  {k:"mcq",q:"Space tourism could create new industries, thereby ____ thousands of jobs.",o:["generating","generates","generated"],a:0}]},
+ {t:"Modal passive & be outweighed by",f:"modal + <em>be</em> + (better) + V3<br>A <em>is outweighed by</em> B",note:"Use the passive when the action matters more than the doer. “A is outweighed by B” = B is more important than A.",from:"These funds <b>could be better allocated</b> to pressing issues… I believe these benefits <b>are outweighed by</b> the ethical dilemmas…",items:[
+  {k:"gap",q:"Such money could (better / use) ____ to fight poverty.",a:["be better used"]},
+  {k:"gap",q:"In my view, the benefits of space tourism (outweigh) ____ by its risks. (present simple, passive)",a:["are outweighed"]},
+  {k:"gap",q:"Strict safety rules must (introduce) ____ before space tourism becomes common.",a:["be introduced"]}]}
+];
+
+/* Sample essay with planted errors: {{wrong|right1/right2}} */
+const ERR = [
+ {t:"Introduction",p:"Given the possibility of space travel {{become|becoming}} accessible to the general public, some people {{holds|hold}} the belief that space tourism will be developed in the near future. Although this trend may bring certain benefits, I believe it {{are|is}}, on balance, a negative development."},
+ {t:"Body 1 · Admittedly",p:"Admittedly, interplanetary tourism could bring about certain benefits, particularly in terms of environmental awareness and creativity. Regarding the former, witnessing the barren landscapes of other planets could instil a deep appreciation for the unique conditions that {{supports|support}} life on Earth. As a result, people might come to realise how fortunate we are to inhabit such a rare planet, which could lead to increased environmental consciousness and more responsible behaviours. In addition, this firsthand experience of the cosmos could vastly {{enhanced|enhance}} human creativity. Rather than {{rely|relying}} solely on imagination, creators who observe the diverse scenery of other planets could develop ultra-realistic worlds and captivating narratives, thus {{foster|fostering}} a new wave of creativity in film and art."},
+ {t:"Body 2 · However, I believe that",p:"However, I believe that the drawbacks of space tourism are far more significant. Not only {{do|does}} each trip involve exorbitant costs, but it also raises serious ethical concerns. Such journeys typically require huge financial investments in shuttles, support teams and expert panels to ensure safety. This immense expenditure seems hard to justify, as these funds could be better {{allocate|allocated}} to pressing issues that affect larger segments of the population, such as poverty or healthcare. Another serious {{drawbacks|drawback}} is the survival risks posed by potential exposure to deadly viruses. {{Despite|While/Although/Though}} scientists exercise caution in these matters, the general lack of awareness among tourists could lead to catastrophic outcomes, potentially turning science fiction horror stories into reality."},
+ {t:"Conclusion",p:"In conclusion, although space tourism could raise environmental awareness and stimulate creativity, I believe these benefits are {{outweigh|outweighed}} by the ethical dilemmas arising from its exorbitant costs and the potential dangers involved. Therefore, it should {{regard|be regarded}} as a negative development."}
+];
+
+const SECS = [
+ {id:"in",t:"Introduction",h:"Paraphrase + position",c:"--yT"},
+ {id:"b1",t:"Admittedly, …",h:"Body 1 · benefits you accept",c:"--gT"},
+ {id:"b2",t:"However, I believe that …",h:"Body 2 · why you disagree",c:"--pT"},
+ {id:"co",t:"In conclusion, …",h:"Restate + summary",c:"--bT"}
+];
+const IDEAS = [
+ {s:"in",o:0,t:"Paraphrase đề: du lịch vũ trụ có thể sớm phát triển <i>(accessible to the general public, in the near future)</i>"},
+ {s:"in",o:1,t:"Nêu quan điểm: có vài lợi ích nhưng nhìn chung là tiêu cực <i>(on balance, a negative development)</i>"},
+ {s:"b1",o:0,t:"Câu chủ đề: thừa nhận có lợi ích về môi trường và sáng tạo <i>(bring about certain benefits)</i>"},
+ {s:"b1",o:1,t:"Lợi ích 1: thấy cảnh hành tinh cằn cỗi → trân trọng Trái Đất <i>(barren landscapes, instil a deep appreciation)</i>"},
+ {s:"b1",o:2,t:"Kết quả: ý thức và hành vi bảo vệ môi trường tăng <i>(environmental consciousness, responsible behaviours)</i>"},
+ {s:"b1",o:3,t:"Lợi ích 2: trải nghiệm trực tiếp vũ trụ thay vì chỉ tưởng tượng → phim, nghệ thuật sáng tạo hơn <i>(firsthand experience of the cosmos, captivating narratives)</i>"},
+ {s:"b2",o:0,t:"Câu chủ đề: tác hại quan trọng hơn nhiều <i>(the drawbacks are far more significant)</i>"},
+ {s:"b2",o:1,t:"Tác hại 1: chi phí cắt cổ + vấn đề đạo đức <i>(Not only does … exorbitant costs, but it also … ethical concerns)</i>"},
+ {s:"b2",o:2,t:"Giải thích: số tiền đó nên dành cho nghèo đói, y tế <i>(better allocated to pressing issues)</i>"},
+ {s:"b2",o:3,t:"Tác hại 2: nguy cơ nhiễm virus chết người, du khách thiếu hiểu biết → hậu quả thảm khốc <i>(exposure to deadly viruses, catastrophic outcomes)</i>"},
+ {s:"co",o:0,t:"Nhắc lại: lợi ích bị lấn át bởi chi phí và rủi ro <i>(these benefits are outweighed by …)</i>"},
+ {s:"co",o:1,t:"Chốt: nên xem đây là một bước phát triển tiêu cực <i>(should be regarded as a negative development)</i>"}
+];
+
+const PARTS = [
+ {id:"words",name:"Words",c:"--blue"},
+ {id:"match",name:"Word match",c:"--pink"},
+ {id:"grammar",name:"Grammar",c:"--green"},
+ {id:"errors",name:"Error hunt",c:"--orange"},
+ {id:"outline",name:"Outline",c:"--yellow"},
+ {id:"write",name:"Write",c:"--blue"},
+ {id:"submit",name:"Submit",c:"--green"}
+];
+
+/* ---------------- STATE ---------------- */
+let st = freshState();
+function freshState(){return {name:"",cls:"",started:false,cur:0,done:{},wrong:{},stars:0,orders:{},partSec:{},essay:"",deadline:0,writeStarted:0,timeUp:false,
+  fsExits:0,tabExits:0,paste:0,grammarly:false,events:[],subs:[],created:Date.now()};}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(s&&s.name)return s}catch(e){}return null}
+function logEv(type,detail){st.events.push({t:new Date().toLocaleTimeString("vi-VN"),type,detail:detail||"",part:PARTS[SCREENS[st.cur]?.p]?.name||""});if(st.events.length>300)st.events.shift();save()}
+
+/* ---------------- SCREENS ---------------- */
+const SCREENS=[];
+VOCAB.forEach((v,i)=>SCREENS.push({p:0,type:"word",i}));
+GRIDS.forEach((g,i)=>SCREENS.push({p:1,type:"grid",i}));
+GRAM.forEach((g,i)=>SCREENS.push({p:2,type:"gram",i}));
+ERR.forEach((e,i)=>SCREENS.push({p:3,type:"err",i}));
+SCREENS.push({p:4,type:"outline"});
+SCREENS.push({p:5,type:"write"});
+SCREENS.push({p:6,type:"submit"});
+
+function partKeys(p){
+ const k=[];
+ if(p===0)VOCAB.forEach((v,i)=>k.push("v"+i));
+ if(p===1)VOCAB.forEach((v,i)=>k.push("m"+i));
+ if(p===2)GRAM.forEach((g,i)=>g.items.forEach((it,j)=>k.push(`g${i}_${j}`)));
+ if(p===3)ERR.forEach((e,i)=>parseErr(e.p).filter(x=>x.err).forEach(x=>k.push(`e${i}_${x.ei}`)));
+ if(p===4)IDEAS.forEach((d,i)=>k.push("o"+i));
+ if(p===5)k.push("essay");
+ return k;
+}
+function partDone(p){if(p===6)return st.subs.length>0;const k=partKeys(p);return k.length&&k.every(x=>st.done[x])}
+
+/* ---------------- HELPERS ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function order(key,n){if(!st.orders[key]||st.orders[key].length!==n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}st.orders[key]=a}return st.orders[key]}
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();
+let actx;function ting(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=ok?880:220;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+(ok?.35:.25));o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.4)}catch(e){}}
+function shake(el){if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+function markWrong(key,label){if(!st.wrong[key]){st.wrong[key]=label||key}save()}
+function markDone(key){if(st.done[key])return;st.done[key]=1;if(!st.wrong[key]){st.stars++;}save();updateChrome()}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+const okSvg=`<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#4E9A6B"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+function headHTML(p,title,sub){const P=PARTS[p];return `<div class="head" style="--c:var(${P.c})"><div class="big">0${p+1}</div><div><span class="tag">${P.name}</span><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div></div>`}
+
+/* ---------------- RENDER ---------------- */
+function render(){
+ const sc=SCREENS[st.cur];
+ const box=$("#screen");
+ if(sc.type==="word")box.innerHTML=rWord(sc.i);
+ if(sc.type==="grid")box.innerHTML=rGrid(sc.i);
+ if(sc.type==="gram")box.innerHTML=rGram(sc.i);
+ if(sc.type==="err")box.innerHTML=rErr(sc.i);
+ if(sc.type==="outline")box.innerHTML=rOutline();
+ if(sc.type==="write"){box.innerHTML=rWrite();bindWrite()}
+ if(sc.type==="submit")box.innerHTML=rSubmit();
+ updateChrome();
+ window.scrollTo(0,0);
+}
+function updateChrome(){
+ const sc=SCREENS[st.cur];
+ $("#parts").innerHTML=PARTS.map((P,i)=>`<button class="pbtn ${sc.p===i?"cur":""} ${partDone(i)?"done":""}" onclick="goPart(${i})"><span class="n">${partDone(i)?"✓":i+1}</span>${P.name}</button>`).join("");
+ $("#starN").textContent=st.stars;
+ $("#whoName").textContent=st.name;
+ $("#prog").style.width=((st.cur+1)/SCREENS.length*100)+"%";
+ const inPart=SCREENS.filter(s=>s.p===sc.p),idx=inPart.indexOf(sc)+1;
+ $("#counter").textContent=`${PARTS[sc.p].name} · ${idx} / ${inPart.length}`;
+ $("#btnBack").disabled=st.cur===0;
+ $("#btnNext").disabled=st.cur===SCREENS.length-1;
+}
+function go(n){if(n<0||n>=SCREENS.length)return;st.cur=n;save();render()}
+function goPart(p){go(SCREENS.findIndex(s=>s.p===p))}
+
+/* --- words --- */
+function rWord(i){
+ const v=VOCAB[i],key="v"+i,done=st.done[key];
+ const opts=[v.vi,v.dis],ord=order(key,2);
+ return `${headHTML(0,"Learn the words",`Word ${i+1} of ${VOCAB.length} · Read the examples, then choose the Vietnamese meaning.`)}
+ <div class="word"><div class="ill">${ILL[v.ill]}</div><div>
+  <div class="w-en">${v.w}</div>
+  <div class="w-meta"><i>${v.pos}</i>${v.ipa}</div>
+  ${v.ex.map(e=>`<p class="ex">${e}</p>`).join("")}
+  <div class="choose">${ord.map(o=>`<button class="opt ${done?(o===0?"ok":"dim"):""}" id="vo${o}" onclick="pickWord(${i},${o})">${opts[o]}</button>`).join("")}</div>
+ </div></div>`;
+}
+function pickWord(i,o){const key="v"+i;if(st.done[key])return;if(o===0){ting(1);markDone(key);render()}else{ting(0);markWrong(key,VOCAB[i].w);const b=$("#vo"+o);b.classList.add("bad");shake(b);setTimeout(()=>b.classList.remove("bad"),600)}}
+
+/* --- grid match --- */
+let gridSel=null;
+function rGrid(gi){
+ const ids=GRIDS[gi];const tiles=[];ids.forEach(i=>{tiles.push({i,en:1});tiles.push({i,en:0})});
+ const ord=order("grid"+gi,tiles.length);
+ const cols=4,rows=Math.ceil(tiles.length/cols);
+ const all=ids.every(i=>st.done["m"+i]);
+ return `${headHTML(1,"Match each word with its meaning",`Game ${gi+1} of ${GRIDS.length} · Click a word, then click its Vietnamese meaning. Matched pairs disappear to reveal the picture.`)}
+ <div class="gamewrap"><div class="bg">${BG[gi]}</div>
+  <div class="tiles" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">
+  ${ord.map(o=>{const t=tiles[o];const v=VOCAB[t.i];const gone=st.done["m"+t.i];return `<button class="tile ${t.en?"en":""} ${gone?"gone":""}" data-i="${t.i}" data-en="${t.en}" onclick="pickTile(this)">${t.en?v.w:v.vi}</button>`}).join("")}
+  </div></div>
+ ${all?`<p class="winmsg">${okSvg} All pairs matched. Great job!</p>`:""}`;
+}
+function pickTile(el){
+ if(!gridSel){gridSel=el;el.classList.add("sel");return}
+ if(gridSel===el){el.classList.remove("sel");gridSel=null;return}
+ const a=gridSel,b=el;gridSel=null;a.classList.remove("sel");
+ if(a.dataset.en===b.dataset.en){b.classList.add("sel");gridSel=b;return}
+ if(a.dataset.i===b.dataset.i){ting(1);a.classList.add("gone");b.classList.add("gone");markDone("m"+a.dataset.i);
+   const gi=SCREENS[st.cur].i;if(GRIDS[gi].every(i=>st.done["m"+i]))setTimeout(render,500)}
+ else{ting(0);const en=a.dataset.en==="1"?a:b;markWrong("m"+en.dataset.i,VOCAB[+en.dataset.i].w);[a,b].forEach(x=>{x.classList.add("bad");shake(x);setTimeout(()=>x.classList.remove("bad"),600)})}
+}
+
+/* --- grammar --- */
+function rGram(gi){
+ const g=GRAM[gi];
+ return `${headHTML(2,g.t,`Grammar point ${gi+1} of ${GRAM.length} · Study the rule, then do the exercises. Try again until you get it right.`)}
+ <div class="gram"><div class="rule"><h3>The rule</h3><div class="formula">${g.f}</div><p class="note">${g.note}</p><p class="from">${g.fl||"From the sample"}: ${g.from}</p></div>
+ <div class="gcol">${g.items.map((it,j)=>rItem(gi,j,it)).join("")}</div></div>`;
+}
+function rItem(gi,j,it){
+ const key=`g${gi}_${j}`,done=st.done[key];
+ const q=it.q.replace("____",`<span style="display:inline-block;min-width:70px;border-bottom:2px solid var(--ink)">&nbsp;</span>`);
+ if(it.k==="mcq"){const ord=order(key,it.o.length);
+  return `<div class="item"><p class="q"><span class="num">${j+1}</span>${q}</p>${ord.map(o=>`<button class="opt ${done?(o===it.a?"ok":"dim"):""}" id="${key}o${o}" onclick="pickG(${gi},${j},${o})">${it.o[o]}</button>`).join("")}</div>`}
+ return `<div class="item"><p class="q"><span class="num">${j+1}</span>${q}</p><div class="gapline"><input class="gapin ${done?"okin":""}" id="${key}in" ${done?`value="${esc(it.a[0])}" disabled`:""} autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkG(${gi},${j})">${done?`<span class="okmark">${okSvg} Correct</span>`:`<button class="chk" onclick="checkG(${gi},${j})">Check</button>`}</div></div>`;
+}
+function pickG(gi,j,o){const it=GRAM[gi].items[j],key=`g${gi}_${j}`;if(st.done[key])return;
+ if(o===it.a){ting(1);markDone(key);render()}else{ting(0);markWrong(key,GRAM[gi].t+" – "+it.q);const b=$(`#${key}o${o}`);b.classList.add("bad");shake(b);setTimeout(()=>b.classList.remove("bad"),600)}}
+function checkG(gi,j){const it=GRAM[gi].items[j],key=`g${gi}_${j}`;const el=$(`#${key}in`);const v=norm(el.value);if(!v)return;
+ if(it.a.map(norm).includes(v)){ting(1);markDone(key);render()}else{ting(0);markWrong(key,GRAM[gi].t+" – "+it.q);el.classList.add("bad");shake(el);setTimeout(()=>el.classList.remove("bad"),700)}}
+
+/* --- error hunt --- */
+function parseErr(p){
+ const out=[];let ei=0;const re=/\{\{([^|]+)\|([^}]+)\}\}/g;let last=0,m;
+ const pushPlain=s=>{s.split(/(\s+)/).forEach(t=>{if(t)out.push({txt:t,sp:/^\s+$/.test(t)})})};
+ while((m=re.exec(p))){pushPlain(p.slice(last,m.index));out.push({txt:m[1],err:1,right:m[2].split("/"),ei:ei++});last=re.lastIndex}
+ pushPlain(p.slice(last));return out;
+}
+let openFix=null;
+function rErr(pi){
+ const e=ERR[pi],toks=parseErr(e.p),nErr=toks.filter(t=>t.err).length,nFix=toks.filter(t=>t.err&&st.done[`e${pi}_${t.ei}`]).length;
+ let wi=0;
+ const html=toks.map(t=>{if(t.sp)return t.txt;const id=wi++;
+  if(t.err){const key=`e${pi}_${t.ei}`;if(st.done[key])return `<span class="w fixed">${esc(t.right[0])}</span>`;
+   if(openFix===key)return `<span class="w found">${esc(t.txt)}</span><span class="fixbox"><input id="fixin" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkFix(${pi},${t.ei})"><button onclick="checkFix(${pi},${t.ei})">Fix</button></span>`;
+   return `<span class="w" id="w${id}" onclick="clickWord(${pi},${id},${t.ei})">${esc(t.txt)}</span>`}
+  return `<span class="w" id="w${id}" onclick="clickWord(${pi},${id},-1)">${esc(t.txt)}</span>`}).join("");
+ return `${headHTML(3,"Error hunt in the sample essay",`Paragraph ${pi+1} of ${ERR.length} · Each paragraph has some grammar mistakes. Click the wrong word, then type the correct form.`)}
+ <div class="ehead"><span class="ptitle">${e.t}</span><span class="counterpill">${nFix} / ${nErr} errors fixed</span></div>
+ <div class="para">${html}</div>
+ ${nFix===nErr?`<p class="winmsg">${okSvg} Paragraph corrected. Read it once more — this is the sample essay.</p>`:""}`;
+}
+function clickWord(pi,id,ei){
+ if(ei<0){ting(0);const el=$("#w"+id);el.classList.add("miss");shake(el);setTimeout(()=>el.classList.remove("miss"),700);markWrong(`ewrongclick${pi}`,`Error hunt ${ERR[pi].t}: clicked a correct word`);st.wrongClicks=(st.wrongClicks||0)+1;save();return}
+ openFix=`e${pi}_${ei}`;render();setTimeout(()=>$("#fixin")&&$("#fixin").focus(),30);
+}
+function checkFix(pi,ei){
+ const t=parseErr(ERR[pi].p).find(x=>x.err&&x.ei===ei);const el=$("#fixin");const v=norm(el.value);if(!v)return;
+ const key=`e${pi}_${ei}`;
+ if(t.right.map(norm).includes(v)){ting(1);openFix=null;markDone(key);render()}
+ else{ting(0);markWrong(key,`${t.txt} → ${t.right[0]}`);el.style.background="#FBE5E9";shake(el);setTimeout(()=>el.style.background="",600)}
+}
+
+/* --- outline --- */
+let ideaSel=null;
+function rOutline(){
+ const ord=order("ideas",IDEAS.length);
+ const left=ord.filter(i=>!st.done["o"+i]);
+ return `${headHTML(4,"Build the outline",`Click an idea card, then click the paragraph it belongs to. The finished outline will stay with you while you write.`)}
+ <div class="ol"><div class="pool">${left.length?left.map(i=>`<button class="ic ${ideaSel===i?"sel":""}" id="ic${i}" onclick="pickIdea(${i})">${IDEAS[i].t}</button>`).join(""):`<div class="card"><b>Outline complete.</b><br>Click <b>Next</b> to write your essay.</div>`}</div>
+ <div class="secs">${SECS.map(s=>`<div class="sec" id="sec_${s.id}" style="background:var(${s.c})" onclick="dropIdea('${s.id}')"><h4>${s.t}<span>${s.h}</span></h4>${IDEAS.map((d,i)=>({d,i})).filter(x=>x.d.s===s.id&&st.done["o"+x.i]).sort((a,b)=>a.d.o-b.d.o).map(x=>`<div class="placed">${x.d.t}</div>`).join("")}</div>`).join("")}</div></div>`;
+}
+function pickIdea(i){ideaSel=ideaSel===i?null:i;render()}
+function dropIdea(sid){
+ if(ideaSel===null)return;const i=ideaSel;
+ if(IDEAS[i].s===sid){ting(1);ideaSel=null;markDone("o"+i);render()}
+ else{ting(0);markWrong("o"+i,"Outline: "+IDEAS[i].t.replace(/<[^>]+>/g,""));const sec=$("#sec_"+sid);shake(sec);shake($("#ic"+i))}
+}
+
+/* --- write --- */
+function outlineHTML(){return SECS.map(s=>`<div class="s"><b>${s.t}</b>${IDEAS.filter(d=>d.s===s.id).sort((a,b)=>a.o-b.o).map(d=>`<div style="margin:4px 0">• ${d.t}</div>`).join("")}</div>`).join("")}
+function templateHTML(){return `<div class="s"><b>Introduction</b>Given …, some people hold the belief that … Although …, I believe it is, on balance, a … development.</div>
+ <div class="s"><b>Body 1</b><span style="font-weight:700">Admittedly,</span> … could bring about certain benefits… Regarding the former, … As a result, … In addition, …</div>
+ <div class="s"><b>Body 2</b><span style="font-weight:700">However, I believe that</span> … far more significant. Not only does …, but it also … Another serious drawback is …</div>
+ <div class="s"><b>Conclusion</b>In conclusion, although …, I believe these benefits are outweighed by …</div>`}
+let showOutline=false;
+function rWrite(){
+ const started=!!st.deadline;
+ return `<div class="wr"><div class="wr-main">
+  <div class="prompt">Space travel has been possible for some time, and some people believe that space tourism could be developed in the future. <b>Do you think it is a positive or negative development?</b> · Write at least ${MIN_WORDS} words.</div>
+  ${started?`<textarea class="essay" id="essay" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" ${st.timeUp?"disabled":""}>${esc(st.essay)}</textarea>
+  <div class="wbar"><span id="wc">0 words</span><span id="wsave" style="color:var(--mute)">Saved automatically</span></div>`
+  :`<div class="startw"><h3 style="font-size:36px">Ready to write?</h3><p style="max-width:620px">You have <b>${ESSAY_MINUTES} minutes</b>. The timer starts when you click the button and keeps running even if you close the page. Copy, paste and spelling tools are turned off — write on your own.</p><button class="bigbtn" onclick="startWriting()">Start the ${ESSAY_MINUTES}-minute timer</button></div>`}
+ </div>
+ <div class="side"><div class="clock" id="clock"><div class="t" id="clockT">${ESSAY_MINUTES}:00</div><small>time left</small></div>
+  <div class="tpl"><h4>${showOutline?"Your outline":"Paragraph template"}</h4>${showOutline?outlineHTML():templateHTML()}<button class="togg" onclick="showOutline=!showOutline;keepEssay();render()">${showOutline?"Show the template":"Show my outline"}</button></div>
+ </div></div>`;
+}
+function keepEssay(){const e=$("#essay");if(e){st.essay=e.value;save()}}
+function startWriting(){st.deadline=Date.now()+ESSAY_MINUTES*60000;st.writeStarted=Date.now();logEv("start-writing");save();render();setTimeout(()=>$("#essay")&&$("#essay").focus(),50)}
+const words=s=>(s.trim().match(/[A-Za-zÀ-ỹ0-9’'-]+/g)||[]).length;
+function bindWrite(){
+ const e=$("#essay");tickClock();if(!e)return;
+ const upd=()=>{const n=words(e.value);$("#wc").textContent=`${n} words`;$("#wc").style.color=n>=MIN_WORDS?"var(--green)":"var(--ink)";if(n>=MIN_WORDS)markDone("essay");else if(st.done.essay){delete st.done.essay;updateChrome()}};
+ upd();
+ e.addEventListener("input",()=>{st.essay=e.value;upd();clearTimeout(e._t);e._t=setTimeout(save,600)});
+ ["paste","drop","copy","cut","contextmenu"].forEach(ev=>e.addEventListener(ev,x=>{x.preventDefault();if(ev==="paste"||ev==="drop"){st.paste++;logEv("paste-blocked");toast("Pasting is turned off. Please type your own essay.")}}));
+ e.addEventListener("beforeinput",x=>{if(["insertFromPaste","insertFromDrop","insertReplacementText","insertFromYank"].includes(x.inputType)){x.preventDefault();st.paste++;logEv("blocked-"+x.inputType);toast("Writing tools are turned off.")}});
+ e.addEventListener("keydown",x=>{if((x.ctrlKey||x.metaKey)&&["v","c","x"].includes(x.key.toLowerCase())){x.preventDefault();if(x.key.toLowerCase()==="v"){st.paste++;logEv("paste-blocked")}}});
+}
+function tickClock(){
+ const c=$("#clockT");if(!c)return;
+ if(!st.deadline){c.textContent=`${ESSAY_MINUTES}:00`;return}
+ let left=Math.max(0,st.deadline-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+ c.textContent=`${m}:${String(s).padStart(2,"0")}`;
+ $("#clock").classList.toggle("warn",left<5*60000);
+ if(left===0&&!st.timeUp){st.timeUp=true;keepEssay();logEv("time-up");save();const e=$("#essay");if(e)e.disabled=true;toast("Time is up! Please go to Submit.")}
+}
+
+/* --- submit --- */
+function rSubmit(){
+ const unfinished=PARTS.slice(0,6).map((P,i)=>({P,i})).filter(x=>!partDone(x.i));
+ const n=words(st.essay);
+ return `${headHTML(6,"Submit to Thầy Độ","You can submit even if a part is unfinished, and you can submit again later.")}
+ <div class="sub"><div class="card"><ul class="list">${PARTS.slice(0,6).map((P,i)=>`<li><span>${P.name}</span><span class="st ${partDone(i)?"y":"n"}">${partDone(i)?"Done":"Not finished"}</span></li>`).join("")}
+  <li><span>Essay length</span><span class="st ${n>=MIN_WORDS?"y":"n"}">${n} words</span></li></ul>
+  ${unfinished.length?`<p style="margin-top:14px;color:var(--orange);font-weight:600;font-size:18px">Unfinished: ${unfinished.map(x=>x.P.name).join(", ")}</p>`:""}
+  <button class="bigbtn" style="margin-top:20px;width:100%" id="btnSubmit" onclick="submitWork()">${st.subs.length?"Submit again":"Submit to Thầy Độ"}</button>
+  <p id="subMsg" style="margin-top:12px;font-weight:600;font-size:18px"></p></div>
+ <div class="card"><h3 style="font-size:28px;margin-bottom:10px">Thầy Độ’s comments</h3>
+  <p style="font-size:18px;color:var(--mute)">After Thầy Độ marks your essay, his comments appear here.</p>
+  <button class="nbtn" style="margin-top:14px;background:var(--bT)" onclick="loadComments()">See Thầy Độ’s comments</button>
+  <div id="cmBox"></div>
+  ${st.subs.length?`<p style="margin-top:14px;font-size:16px;color:var(--mute)">Your submissions: ${st.subs.map(s=>s.time).join(" · ")}</p>`:""}</div></div>`;
+}
+function partMinutes(){const o={};PARTS.forEach((P,i)=>o[P.name]=Math.round((st.partSec[i]||0)/6)/10);return o}
+function submitWork(){
+ keepEssay();
+ if(WEB_APP_URL.startsWith("PASTE")){$("#subMsg").textContent="Chưa có link web app – báo thầy Độ nhé.";return}
+ const id="SP"+Date.now().toString(36).toUpperCase();
+ const wrong=c=>Object.entries(st.wrong).filter(([k])=>k.startsWith(c)).map(([,v])=>v);
+ const payload={id,name:st.name,cls:st.cls,submittedAt:new Date().toLocaleString("vi-VN"),essay:st.essay,wordCount:words(st.essay),
+  writeMinutes:st.writeStarted?Math.round(((st.timeUp?st.deadline:Date.now())-st.writeStarted)/60000):0,timeUp:st.timeUp,
+  fsExits:st.fsExits,tabExits:st.tabExits,paste:st.paste,grammarly:st.grammarly,stars:st.stars,
+  unfinished:PARTS.slice(0,6).filter((P,i)=>!partDone(i)).map(P=>P.name),
+  partMinutes:partMinutes(),wrongVocab:[...new Set(wrong("v").concat(wrong("m")))],wrongGrammar:wrong("g"),wrongErrors:wrong("e"),wrongOutline:wrong("o"),
+  events:st.events.slice(-120),attempt:st.subs.length+1};
+ $("#btnSubmit").disabled=true;$("#subMsg").textContent="Sending…";
+ fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+ .then(()=>{st.subs.push({id,time:new Date().toLocaleString("vi-VN")});logEv("submitted",id);save();
+   leaveFs();render();setTimeout(()=>{$("#subMsg").style.color="var(--green)";$("#subMsg").textContent="Sent to Thầy Độ. You can still edit and submit again."},50)})
+ .catch(()=>{$("#btnSubmit").disabled=false;$("#subMsg").style.color="var(--orange)";$("#subMsg").textContent="Could not send. Check your internet and try again."});
+}
+function loadComments(){
+ const box=$("#cmBox");if(!st.subs.length){box.innerHTML=`<p class="cm" style="background:var(--soft)">You haven’t submitted yet.</p>`;return}
+ if(WEB_APP_URL.startsWith("PASTE"))return;
+ box.innerHTML=`<p style="margin-top:12px">Loading…</p>`;
+ const cb="cmcb"+Date.now();window[cb]=data=>{delete window[cb];
+  const withC=(data||[]).filter(d=>d.comment||d.band);
+  box.innerHTML=withC.length?withC.reverse().map(d=>`<div class="cm"><h4>${esc(d.time)}${d.band?` · Band ${esc(d.band)}`:""}</h4>${esc(d.comment||"")}</div>`).join(""):`<p class="cm" style="background:var(--soft)">Thầy Độ hasn’t commented yet. Check again later.</p>`};
+ const s=document.createElement("script");s.src=`${WEB_APP_URL}?action=comments&ids=${encodeURIComponent(st.subs.map(x=>x.id).join(","))}&callback=${cb}`;
+ s.onerror=()=>box.innerHTML=`<p class="cm" style="background:var(--oT)">Could not load comments. Try again.</p>`;document.body.appendChild(s);
+}
+
+/* ---------------- MONITORING ---------------- */
+let leavingOnPurpose=false;
+function goFs(){const d=document.documentElement;if(d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen().catch(()=>{})}
+function leaveFs(){leavingOnPurpose=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setTimeout(()=>leavingOnPurpose=false,800)}
+function isLocked(){return st.started&&SCREENS[st.cur].type!=="submit"}
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement&&isLocked()&&!leavingOnPurpose){st.fsExits++;logEv("exit-fullscreen");$("#warnText").textContent="Thầy Độ yêu cầu con làm bài full screen, không thoát/chuyển tab";$("#warnOv").classList.remove("hide")}
+ if(document.fullscreenElement)$("#warnOv").classList.add("hide");
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&isLocked()){st.tabExits++;logEv("tab-switch");save()}else if(!document.hidden&&isLocked()&&!document.fullscreenElement){$("#warnOv").classList.remove("hide")}});
+$("#btnBackFs").onclick=()=>{goFs();$("#warnOv").classList.add("hide")};
+function checkTools(){
+ const b=document.body,h=document.documentElement;
+ const found=b.hasAttribute("data-new-gr-c-s-check-loaded")||b.hasAttribute("data-gr-ext-installed")||document.querySelector("grammarly-desktop-integration,grammarly-extension,grammarly-popups,[data-grammarly-shadow-root],lt-toolbar,lt-mirror")||h.hasAttribute("data-lt-installed");
+ if(found&&!st.grammarly){st.grammarly=true;logEv("writing-tool-detected");save()}
+ if(found&&SCREENS[st.cur].type==="write"&&st.started){$("#warnText").textContent="Con hãy tắt Grammarly / LanguageTool trước khi viết bài. Thầy Độ đã ghi nhận.";$("#warnOv").classList.remove("hide")}
+}
+setInterval(()=>{if(!st.started)return;if(!document.hidden){const p=SCREENS[st.cur].p;st.partSec[p]=(st.partSec[p]||0)+1}tickClock();checkTools();if(Date.now()%5000<1000)save()},1000);
+
+/* ---------------- NAV & START ---------------- */
+$("#btnNext").onclick=()=>{keepEssay();go(st.cur+1)};
+$("#btnBack").onclick=()=>{keepEssay();go(st.cur-1)};
+document.addEventListener("keydown",e=>{if(!st.started)return;const tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;if(e.key==="ArrowRight"){keepEssay();go(st.cur+1)}if(e.key==="ArrowLeft"){keepEssay();go(st.cur-1)}});
+
+const saved=load();
+if(saved){$("#inName").value=saved.name;$("#inClass").value=saved.cls;$("#btnStart").textContent="Continue";$("#btnNew").classList.remove("hide")}
+$("#btnStart").onclick=()=>{
+ const n=$("#inName").value.trim(),c=$("#inClass").value.trim();
+ if(!n||!c){$("#startMsg").textContent="Con hãy nhập họ tên và lớp nhé.";return}
+ if(saved&&saved.name===n){st=saved}else{st=freshState()}
+ st.name=n;st.cls=c;st.started=true;logEv("start");save();
+ goFs();$("#startOv").classList.add("hide");render();
+};
+$("#btnNew").onclick=()=>{if(confirm("Start again? Your saved progress on this computer will be deleted.")){try{localStorage.removeItem(STORE_KEY)}catch(e){}location.reload()}};
+</script>
+</body>
+</html>
